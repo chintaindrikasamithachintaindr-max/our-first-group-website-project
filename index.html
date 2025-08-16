@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cafe Online Ordering</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background: #d7d794;
+      color: #1a161c;
+    }
+
+    header {
+      background-color: #f8f7f7;
+      color: rgb(28, 48, 9);
+      padding: 1em;
+      text-align: center;
+    }
+
+    nav a {
+      color: rgb(28, 48, 9);
+      margin: 0 10px;
+      text-decoration: none;
+    }
+
+    .hero {
+      background-image: url('https://wallpapercave.com/wp/wp4419969.jpg');
+      background-size: cover;
+      background-position: center;
+      color: rgb(28, 48, 9);
+      height: 300px;
+      text-align: center;
+    }
+
+    section {
+      padding: 2em;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .gallery {
+      display: flex;
+      gap: 1em;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .gallery img {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .map iframe {
+      width: 100%;
+      height: 300px;
+      border: 0;
+      border-radius: 8px;
+      margin-top: 1em;
+    }
+
+    footer {
+      background-color: #81847a;
+      color: white;
+      text-align: center;
+      padding: 1em 0;
+    }
+    
+    body {
+            font-family: 'Lobster', cursive;
+            background-color: #faf7fa;
+        }
+        .button {
+            background-color: #a4a6a5; /* Ash brown color */
+            color: white;
+            font-family: 'Lobster', cursive;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .button:hover {
+            background-color: #7a3e10; /* Darker shade on hover */
+        }
+        .popup {
+            display: none;
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #b4b2b0; /* Light brown color */
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.5s;
+        }
+        .popup h1, .popup h2 {
+            text-align: center;
+        }
+        .center {
+            text-align: center;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        #chatBot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+        #chatHeader {
+            background-color:  #949393;
+            color: white;
+            padding: 10px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            position: relative;
+        }
+        #closeBtn {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            cursor: pointer;
+        }
+        #messages {
+            padding: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .message {
+            background-color:  #cdcccb;
+            border-radius: 5px;
+            padding: 5px;
+            margin: 5px 0;
+        }
+        #inputArea {
+            display: flex;
+            padding: 10px;
+        }
+        #userInput {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            
+        }
+        #sendBtn {
+            background-color: #8e8989;
+            color: white;
+            border: none;
+            padding: 5px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        #profileImage {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        
+        h1 {
+            font-family: 'Lobster', cursive;
+        }
+        .stars {
+            display: flex;
+            cursor: pointer;
+        }
+        .star {
+            font-size: 30px;
+            color: lightgray;
+        }
+        .star.filled {
+            color: gold;
+        }
+        .review-section {
+            margin-top: 20px;
+        }
+        .submit-button {
+            background-color: #a4a6a5; /* Ash brown */
+            color: white;
+            border-radius: 5px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        .reviews {
+            margin-top: 20px;
+        }
+        .review {
+            font-family: 'Lobster', cursive;
+        }
+        
+        #homeButton {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            background-color: #cfcccc; /* Ash brown */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: none;
+            font-family: 'Lobster', cursive;
+        }
+        #homeButton:hover {
+            background-color: #31302f;
+            
+        }
+    
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Swan Lake Café</h1>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a href="#about">About</a>
+      <a href="#review">Reviews</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    
+    <h2>Welcome to Still Earth Café</h2>
+    <p>Your daily dose of caffeine & comfort</p>
+  </section>
+  
+  <div id="chatBot">
+    <div id="chatHeader">
+        <img id="profileImage" src="https://img.freepik.com/free-photo/animal-eating-sweet-delicious-cake_23-2151534245.jpg?t=st=1745772598~exp=1745776198~hmac=9185deaf26987a600ef125f385153d1087f4d8b3e7f4854b9af8dfb1df3c9035&w=740" alt="Kass">
+        <span>Chat With Lily</span>
+        <span id="closeBtn" onclick="closeChat()">Close</span>
+    </div>
+    <div id="messages"></div>
+    <div id="inputArea">
+        <input type="text" id="userInput" placeholder="Type your message...">
+        <button id="sendBtn" onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+    function openChat() {
+        document.getElementById('chatBot').style.display = 'block';
+        setTimeout(() => { addMessage("Hello I'm Lily Welcome to Swan Cafe"); }, 1000);
+        setTimeout(() => { addMessage("What would you like to Order?"); }, 2000);
+        setTimeout(() => { addMessage("In our Menu we have:"); }, 3000);
+        setTimeout(() => { addMessage("1. Espresso - $5"); }, 4000);
+        setTimeout(() => { addMessage("2. Cappuccino - $4"); }, 5000);
+        setTimeout(() => { addMessage("3. Latte - $4.5"); }, 6000);
+        setTimeout(() => { addMessage("4. Pastries - $3.0"); }, 7000);
+        setTimeout(() => { addMessage("5. Cookies - $2.0"); }, 8000);
+        setTimeout(() => { addMessage("6. Croissant - $3.5"); }, 9000);
+    }
+
+    function closeChat() {
+        document.getElementById('chatBot').style.display = 'none';
+    }
+
+    function addMessage(text) {
+        const messageBox = document.createElement('div');
+        messageBox.className = 'message';
+        messageBox.innerText = text;
+        document.getElementById('messages').appendChild(messageBox);
+        document.getElementById('messages').scrollTop = document.getElementById('messages').scrollHeight;
+    }
+
+    function sendMessage() {
+        const userInput = document.getElementById('userInput').value;
+        if (userInput) {
+            addMessage(userInput);
+            document.getElementById('userInput').value = '';
+            checkOrder(userInput);
+        }
+    }
+
+    function checkOrder(order) {
+        const menuItems = ["Espresso", "Cappuccino", "Latte", "Pastries", "Cookies", "Croissant", "Latte and Pastries", "Latte and Cookies", "Cappuccino and Croissant", "Espresso and Cookies",
+            "espresso", "cappuccino", "latte", "pastries", "cookies", "croissant","I want to order espresso","I want to order latte","I want to order cappuccino","I want to order croissant","I want to order cookies"
+        ];
+        if (menuItems.includes(order)) {
+            setTimeout(() => { addMessage("Please click on the Menu and click on the Order now given below our Menu to place your order, I hope this helped you out. Don't forget to check out our Gallery and be sure to Rate us and write a review on our services by clicking on Reviews. Thank you, Have a nice day."); }, 1000);
+        }
+    }
+
+    window.onload = openChat;
+</script>
+  
+  <section id="menu">
+    <h2>Our Menu</h2>
+    <ul>
+      <li>Espresso - $5</li>
+      <li>Cappuccino - $4</li>
+      <li>Latte - $4.5</li>
+      <li>Pastries - $3.0</li>
+      <li>Cookies - $2.0</li>
+      <li>croissant - $3.5</li>
+    </ul>
+  <button class="button" onclick="openPopup('orderPopup')">Order Now</button>
+
+    <div id="orderPopup" class="popup">
+        <h1>What would you like to order?</h1>
+        <h2>Items we have</h2>
+        <select id="drinkSelect">
+            <option value="Espresso - $5">Espresso - $5</option>
+            <option value="Cappuccino - $4">Cappuccino - $4</option>
+            <option value="Latte - $4.5">Latte - $4.5</option>
+        </select>
+        <select id="pastrySelect">
+            <option value="Pastries - $3.0">Pastries - $3.0</option>
+            <option value="Cookies - $2.0">Cookies - $2.0</option>
+            <option value="Croissant - $3.5">Croissant - $3.5</option>
+        </select>
+        <div class="center">
+            <button class="button" onclick="continueToPayment()">Continue</button>
+            <button class="button" onclick="closePopup('orderPopup')">Back</button>
+        </div>
+    </div>
+
+    <div id="paymentPopup" class="popup">
+        <h1><strong>Payment</strong></h1>
+        <h2>Payment Methods</h2>
+        <input type="checkbox" id="onlinePayment" onclick="togglePaymentOptions()"> Online Payment<br>
+        <input type="checkbox" id="cashPayment" onclick="displaySelectedItems()"> Cash Payment<br>
+        <div id="paymentOptions" style="display:none;">
+            <input type="radio" name="paymentMethod" value="PhonePe" onclick="displaySelectedItems()"> PhonePe<br>
+            <input type="radio" name="paymentMethod" value="GooglePay" onclick="displaySelectedItems()"> Google Pay<br>
+            <input type="radio" name="paymentMethod" value="Paytm" onclick="displaySelectedItems()"> Paytm<br>
+        </div>
+        <div id="selectedItems"></div>
+        <div class="center">
+            <button class="button" onclick="placeOrder()"><a href="https://payments.google.com/gp/w/home/signup">Place Order</a></button>
+        </div>
+    </div>
+
+    <div id="confirmationPopup" class="popup">
+        <h1>Your order has been placed</h1>
+        <p style="animation: fadeIn 2s;">Thank you for ordering, have a nice day!</p>
+        <div class="center">
+            <button class="button" onclick="closePopup('confirmationPopup')">OK</button>
+        </div>
+    </div>
+
+    <script>
+        function openPopup(popupId) {
+            document.getElementById(popupId).style.display = 'block';
+        }
+
+        function closePopup(popupId) {
+            document.getElementById(popupId).style.display = 'none';
+        }
+
+        function continueToPayment() {
+            closePopup('orderPopup');
+            openPopup('paymentPopup');
+        }
+
+        function togglePaymentOptions() {
+            const paymentOptions = document.getElementById('paymentOptions');
+            paymentOptions.style.display = document.getElementById('onlinePayment').checked ? 'block' : 'none';
+        }
+
+        function displaySelectedItems() {
+            const drink = document.getElementById('drinkSelect').value;
+            const pastry = document.getElementById('pastrySelect').value;
+            const selectedItems = `Selected Items: ${drink}, ${pastry}`;
+            document.getElementById('selectedItems').innerText = selectedItems;
+        }
+
+        function placeOrder() {
+            closePopup('paymentPopup');
+            openPopup('confirmationPopup');
+        }
+    </script>
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <img src="https://www.tasteofhome.com/wp-content/uploads/2023/03/TOH-espresso-GettyImages-1291298315-JVcrop.jpg" alt="Coffee 1">
+      <img src="https://images.alphacoders.com/749/thumb-1920-749235.jpg" alt="Latte">
+      <img src="https://www.macphie.com/app/uploads/2016/07/Danish-Pastry-Selection-960x624.jpg" alt="Pastry">
+      <img src="https://m.media-amazon.com/images/I/71S43eJIrjL._AC_UF350,350_QL80_.jpg" alt="Espresso">
+      <img src="https://insanelygoodrecipes.com/wp-content/uploads/2022/12/Homemade-Chocolate-Chip-Cookies-with-Chocolate-Filling.jpg" alt="Cockies">
+      <img src="https://eskipaper.com/images/coffee-croissant-breakfast-1.jpg" alt="croissant">
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: SwanlakeCafé@gmail.com</p>
+    <p>Phone: 9849400035,72073000354,9990222004</p>
+    <div class="map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.0194153520595!2d-122.42177808468262!3d37.77492977975871!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085808c97a3a251%3A0x5c2e2e2a6c1814c9!2sCoffee%20Shop!5e0!3m2!1sen!2sus!4v1614713231234!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </section>
+  
+  <section id="about">
+    <h2>About Us</h2>
+    <p>We are a small neighborhood café focused on quality coffee and warm vibes.
+        
+    </p>
+    <video width="640" height="360" controls>
+  <source src="https://videos.pexels.com/video-files/29719125/12778460_640_360_24fps.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+    
+  </section>
+  
+  <section id="review">
+    <h1>Rate us</h1>
+    <div class="stars" id="starRating">
+        <span class="star" data-value="1">⭐</span>
+        <span class="star" data-value="2">⭐</span>
+        <span class="star" data-value="3">⭐</span>
+        <span class="star" data-value="4">⭐</span>
+        <span class="star" data-value="5">⭐</span>
+    </div>
+
+    <div class="review-section">
+        <h2 style="font-family: 'Lobster', cursive;">Write a review on our still café</h2>
+        <label style="font-family: 'Lobster', cursive;">Name:</label><br>
+        <input type="text" id="nameInput"><br>
+        <label style="font-family: 'Lobster', cursive;">Your review:</label><br>
+        <input type="text" id="reviewInput"><br>
+        <br><button class="submit-button" id="submitButton">Submit</button></br>
+    </div>
+
+    <div class="reviews" id="reviewsReceived">
+        <h2 style="font-family: 'Lobster', cursive;">Reviews Received</h2>
+    </div>
+
+    <script>
+        const stars = document.querySelectorAll('.star');
+        let rating = 0;
+
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                rating = star.getAttribute('data-value');
+                stars.forEach(s => {
+                    s.classList.remove('filled');
+                    if (s.getAttribute('data-value') <= rating) {
+                        s.classList.add('filled');
+                    }
+                });
+            });
+        });
+
+        document.getElementById('submitButton').addEventListener('click', () => {
+            const name = document.getElementById('nameInput').value;
+            const review = document.getElementById('reviewInput').value;
+            const reviewsDiv = document.getElementById('reviewsReceived');
+
+            if (name && review) {
+                const reviewEntry = document.createElement('div');
+                reviewEntry.className = 'review';
+                reviewEntry.innerHTML = `${name}: ${review} ${'⭐'.repeat(rating)}`;
+                reviewsDiv.appendChild(reviewEntry);
+
+                document.getElementById('nameInput').value = '';
+                document.getElementById('reviewInput').value = '';
+                rating = 0;
+                stars.forEach(s => s.classList.remove('filled'));
+            }
+        });
+    </script>
+    
+  </section>
+  
+  <button id="homeButton" onclick="scrollToTop()">Home</button>
+
+    <script>
+        window.onscroll = function() {
+            const button = document.getElementById("homeButton");
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                button.style.display = "block";
+            } else {
+                button.style.display = "none";
+            }
+        };
+
+        function scrollToTop() {
+            document.body.scrollTop = 0; // For Safari
+            document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+        }
+    </script>
+
+  <footer>
+    <p>© 2025 Still Earth Café</p>
+  </footer>
+</body>
+</html>
